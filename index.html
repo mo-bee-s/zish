@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nazish Iqbal 🎂</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500&family=Dancing+Script:wght@700&display=swap');
+
+  :root {
+    --black: #080808;
+    --deep: #0d0d0d;
+    --card-bg: #111111;
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dim: #7a6030;
+    --white: #f5f0e8;
+    --muted: #888880;
+    --accent: #1a1a1a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── PARTICLES ─── */
+  #particles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: float-up linear infinite;
+  }
+
+  @keyframes float-up {
+    0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.2; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ─── GATE / LOGIN ─── */
+  #gate {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: var(--black);
+    z-index: 100;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #gate.hide {
+    opacity: 0; transform: scale(1.05); pointer-events: none;
+  }
+
+  .gate-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    animation: pulse-icon 2s ease-in-out infinite;
+  }
+  @keyframes pulse-icon {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .gate-sub {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .input-wrap {
+    position: relative;
+    width: min(340px, 88vw);
+    margin-bottom: 1rem;
+  }
+  .input-wrap input {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: #141414;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 12px;
+    color: var(--white);
+    font-size: 1.05rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.08em;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .input-wrap input:focus { border-color: var(--gold); }
+  .input-wrap input.shake {
+    animation: shake 0.45s ease;
+    border-color: #b04040 !important;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .err-msg {
+    color: #c05050;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    min-height: 1rem;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-enter {
+    margin-top: 0.8rem;
+    width: min(340px, 88vw);
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold), var(--gold-light));
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-enter:hover { opacity: 0.88; transform: translateY(-2px); }
+  .btn-enter:active { transform: translateY(0); }
+
+  /* ─── MAIN CONTENT ─── */
+  #main {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 5rem;
+    position: relative; z-index: 1;
+  }
+  #main.show { display: flex; }
+
+  /* ─── HERO ─── */
+  .hero {
+    text-align: center;
+    padding: 5rem 1rem 2rem;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 1px solid var(--gold-dim);
+    padding: 0.3rem 1rem;
+    border-radius: 99px;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 10vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #9a7530, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeIn 0.8s 0.2s ease both;
+  }
+  .hero-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 12vw, 7rem);
+    background: linear-gradient(135deg, var(--gold-light), #fff8e7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    animation: fadeIn 0.8s 0.4s ease both, glow-text 3s 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes glow-text {
+    from { filter: drop-shadow(0 0 8px #c9a84c55); }
+    to   { filter: drop-shadow(0 0 24px #c9a84c99); }
+  }
+  .hero-date {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+    animation: fadeIn 0.8s 0.6s ease both;
+  }
+
+  /* ─── CAKE ─── */
+  .cake-section {
+    margin: 3rem auto 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 1s 0.8s ease both;
+  }
+
+  .cake-wrap {
+    position: relative;
+    width: min(320px, 85vw);
+  }
+
+  /* SVG Cake */
+  .cake-svg { width: 100%; height: auto; display: block; }
+
+  /* Candle flames */
+  .flame { animation: flicker 0.9s ease-in-out infinite alternate; transform-origin: center bottom; }
+  .flame:nth-child(2) { animation-delay: 0.15s; }
+  .flame:nth-child(3) { animation-delay: 0.3s; }
+  .flame:nth-child(4) { animation-delay: 0.05s; }
+  .flame:nth-child(5) { animation-delay: 0.25s; }
+  @keyframes flicker {
+    0%   { transform: scaleX(1) scaleY(1) rotate(-2deg); opacity: 1; }
+    50%  { transform: scaleX(0.85) scaleY(1.1) rotate(2deg); opacity: 0.85; }
+    100% { transform: scaleX(1.05) scaleY(0.95) rotate(-1deg); opacity: 0.95; }
+  }
+
+  /* Glow ring under cake */
+  .cake-glow {
+    width: 70%;
+    height: 30px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.35) 0%, transparent 75%);
+    border-radius: 50%;
+    margin: -8px auto 0;
+    animation: glow-pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { transform: scaleX(1); opacity: 0.7; }
+    50% { transform: scaleX(1.15); opacity: 1; }
+  }
+
+  /* Sparkles around cake */
+  .sparkles { position: absolute; inset: -20px; pointer-events: none; }
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    animation: sparkle-pop 2s ease-in-out infinite;
+  }
+  @keyframes sparkle-pop {
+    0%, 100% { transform: scale(0); opacity: 0; }
+    30%, 70% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ─── CARDS SECTION ─── */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    text-align: center;
+    margin: 3.5rem 0 1.5rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 80vw), 1fr));
+    gap: 1.2rem;
+    width: min(900px, 94vw);
+    animation: fadeIn 1s 1.2s ease both;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid #222;
+    border-radius: 18px;
+    padding: 1.8rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-dim);
+    box-shadow: 0 16px 48px rgba(201,168,76,0.12);
+  }
+  .card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.9rem;
+    display: block;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+  }
+  .card-body {
+    font-size: 0.88rem;
+    color: #aaa;
+    line-height: 1.65;
+  }
+  .card-number {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: #2a2a2a;
+    font-weight: 600;
+  }
+
+  /* ─── MESSAGE SECTION ─── */
+  .msg-section {
+    margin: 3rem auto 0;
+    width: min(700px, 94vw);
+    background: linear-gradient(135deg, #0e0e0e 0%, #141210 100%);
+    border: 1px solid #2a2418;
+    border-radius: 22px;
+    padding: 2.8rem 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 1s 1.6s ease both;
+  }
+  .msg-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .msg-section::after {
+    content: '"';
+    position: absolute;
+    top: -0.5rem; left: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 9rem;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .msg-from {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 1.4rem;
+  }
+  .msg-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3.5vw, 1.25rem);
+    color: #d8cfc0;
+    line-height: 1.85;
+    position: relative; z-index: 1;
+  }
+  .msg-text .highlight {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+  .msg-sign {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .msg-sign-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), transparent);
+  }
+  .msg-sign-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 4rem;
+    text-align: center;
+    color: #333;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: fadeIn 1s 2s ease both;
+  }
+
+  /* ─── CONFETTI ─── */
+  .confetti-piece {
+    position: fixed;
+    width: 8px; height: 8px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 200;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .msg-section { padding: 2rem 1.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- Gate -->
+<div id="gate">
+  <div class="gate-icon">🔐</div>
+  <h2 class="gate-title">Who is this for?</h2>
+  <p class="gate-sub">Enter your name to unlock</p>
+  <div class="input-wrap">
+    <input type="text" id="nameInput" placeholder="Your name..." autocomplete="off" spellcheck="false">
+  </div>
+  <p class="err-msg" id="errMsg"></p>
+  <button class="btn-enter" onclick="checkName()">Unlock →</button>
+</div>
+
+<!-- Main -->
+<div id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-tag">✦ A Special Day ✦</div>
+    <h1>Happy Birthday<br><span class="hero-name">Nazish Iqbal</span></h1>
+    <p class="hero-date">21 June · Forever Celebrated</p>
+  </section>
+
+  <!-- Cake -->
+  <section class="cake-section">
+    <div class="cake-wrap">
+      <div class="sparkles" id="sparkleContainer"></div>
+      <svg class="cake-svg" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Plate shadow -->
+        <ellipse cx="160" cy="252" rx="110" ry="8" fill="rgba(0,0,0,0.5)"/>
+
+        <!-- Plate -->
+        <ellipse cx="160" cy="248" rx="105" ry="7" fill="#1a1409"/>
+        <ellipse cx="160" cy="245" rx="105" ry="7" fill="#221c0d"/>
+
+        <!-- Bottom tier -->
+        <rect x="50" y="190" width="220" height="55" rx="6" fill="#1a1204"/>
+        <rect x="50" y="190" width="220" height="8" rx="4" fill="#2a1e08"/>
+        <!-- Bottom frosting drips -->
+        <ellipse cx="80" cy="190" rx="12" ry="8" fill="#c9a84c" opacity="0.7"/>
+        <ellipse cx="120" cy="190" rx="10" ry="7" fill="#c9a84c" opacity="0.6"/>
+        <ellipse cx="160" cy="190" rx="13" ry="9" fill="#c9a84c" opacity="0.75"/>
+        <ellipse cx="200" cy="190" rx="10" ry="7" fill="#c9a84c" opacity="0.65"/>
+        <ellipse cx="240" cy="190" rx="11" ry="8" fill="#c9a84c" opacity="0.7"/>
+        <!-- Bottom gold stripe -->
+        <rect x="50" y="226" width="220" height="5" rx="2" fill="#c9a84c" opacity="0.3"/>
+
+        <!-- Middle tier -->
+        <rect x="72" y="140" width="176" height="52" rx="5" fill="#150f03"/>
+        <rect x="72" y="140" width="176" height="7" rx="3" fill="#2d2209"/>
+        <!-- Mid frosting drips -->
+        <ellipse cx="100" cy="140" rx="10" ry="7" fill="#f0d080" opacity="0.7"/>
+        <ellipse cx="135" cy="140" rx="9" ry="6" fill="#f0d080" opacity="0.6"/>
+        <ellipse cx="160" cy="140" rx="11" ry="8" fill="#f0d080" opacity="0.8"/>
+        <ellipse cx="188" cy="140" rx="9" ry="6" fill="#f0d080" opacity="0.65"/>
+        <ellipse cx="218" cy="140" rx="10" ry="7" fill="#f0d080" opacity="0.7"/>
+        <!-- Gold stripe mid -->
+        <rect x="72" y="177" width="176" height="4" rx="2" fill="#c9a84c" opacity="0.35"/>
+
+        <!-- Top tier -->
+        <rect x="98" y="98" width="124" height="44" rx="5" fill="#0d0901"/>
+        <rect x="98" y="98" width="124" height="6" rx="3" fill="#221a06"/>
+        <!-- Top frosting drips -->
+        <ellipse cx="120" cy="98" rx="9" ry="6" fill="#c9a84c" opacity="0.8"/>
+        <ellipse cx="150" cy="98" rx="10" ry="7" fill="#c9a84c" opacity="0.85"/>
+        <ellipse cx="180" cy="98" rx="9" ry="6" fill="#c9a84c" opacity="0.8"/>
+        <ellipse cx="207" cy="98" rx="8" ry="5" fill="#c9a84c" opacity="0.7"/>
+
+        <!-- "21" on cake -->
+        <text x="160" y="175" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="700" fill="#c9a84c" opacity="0.9">21</text>
+
+        <!-- Stars decoration on tiers -->
+        <text x="90" y="222" font-size="10" fill="#c9a84c" opacity="0.4">✦</text>
+        <text x="230" y="220" font-size="10" fill="#c9a84c" opacity="0.4">✦</text>
+        <text x="108" y="167" font-size="9" fill="#f0d080" opacity="0.35">★</text>
+        <text x="212" y="165" font-size="9" fill="#f0d080" opacity="0.35">★</text>
+
+        <!-- Candles - 5 candles on top -->
+        <!-- Candle 1 -->
+        <rect x="112" y="62" width="8" height="36" rx="3" fill="#1a1204"/>
+        <rect x="113" y="63" width="2" height="36" rx="1" fill="#2a2010" opacity="0.5"/>
+        <!-- Candle 2 -->
+        <rect x="132" y="58" width="8" height="40" rx="3" fill="#120e02"/>
+        <rect x="133" y="59" width="2" height="40" rx="1" fill="#2a2010" opacity="0.5"/>
+        <!-- Candle 3 (center tallest) -->
+        <rect x="156" y="54" width="8" height="44" rx="3" fill="#1a1204"/>
+        <rect x="157" y="55" width="2" height="44" rx="1" fill="#2a2010" opacity="0.5"/>
+        <!-- Candle 4 -->
+        <rect x="180" y="58" width="8" height="40" rx="3" fill="#120e02"/>
+        <rect x="181" y="59" width="2" height="40" rx="1" fill="#2a2010" opacity="0.5"/>
+        <!-- Candle 5 -->
+        <rect x="200" y="62" width="8" height="36" rx="3" fill="#1a1204"/>
+        <rect x="201" y="63" width="2" height="36" rx="1" fill="#2a2010" opacity="0.5"/>
+
+        <!-- Flames -->
+        <g class="flame">
+          <ellipse cx="116" cy="56" rx="5" ry="8" fill="#ffe066" opacity="0.9"/>
+          <ellipse cx="116" cy="58" rx="3" ry="5" fill="#ff9500"/>
+          <ellipse cx="116" cy="60" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+        <g class="flame">
+          <ellipse cx="136" cy="51" rx="5" ry="8" fill="#ffd033" opacity="0.9"/>
+          <ellipse cx="136" cy="53" rx="3" ry="5" fill="#ff8800"/>
+          <ellipse cx="136" cy="55" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+        <g class="flame">
+          <ellipse cx="160" cy="46" rx="6" ry="10" fill="#ffee44" opacity="1"/>
+          <ellipse cx="160" cy="49" rx="3.5" ry="6" fill="#ff9500"/>
+          <ellipse cx="160" cy="52" rx="1.8" ry="3" fill="#fff8cc"/>
+        </g>
+        <g class="flame">
+          <ellipse cx="184" cy="51" rx="5" ry="8" fill="#ffd033" opacity="0.9"/>
+          <ellipse cx="184" cy="53" rx="3" ry="5" fill="#ff8800"/>
+          <ellipse cx="184" cy="55" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+        <g class="flame">
+          <ellipse cx="204" cy="56" rx="5" ry="8" fill="#ffe066" opacity="0.9"/>
+          <ellipse cx="204" cy="58" rx="3" ry="5" fill="#ff9500"/>
+          <ellipse cx="204" cy="60" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+
+        <!-- Flame glow rings -->
+        <ellipse cx="116" cy="62" rx="8" ry="3" fill="#ffc300" opacity="0.15"/>
+        <ellipse cx="136" cy="58" rx="8" ry="3" fill="#ffc300" opacity="0.12"/>
+        <ellipse cx="160" cy="55" rx="10" ry="4" fill="#ffc300" opacity="0.18"/>
+        <ellipse cx="184" cy="58" rx="8" ry="3" fill="#ffc300" opacity="0.12"/>
+        <ellipse cx="204" cy="62" rx="8" ry="3" fill="#ffc300" opacity="0.15"/>
+      </svg>
+    </div>
+    <div class="cake-glow"></div>
+  </section>
+
+  <!-- Cards -->
+  <p class="section-label">✦ A Few Wishes For You ✦</p>
+  <div class="cards-grid">
+
+    <div class="card">
+      <span class="card-number">01</span>
+      <span class="card-icon">🌟</span>
+      <div class="card-title">May Every Dream Shine</div>
+      <div class="card-body">This new year of yours brings nothing but brilliance. May every goal you chase light up the sky like the stars you were always meant to be among.</div>
+    </div>
+
+    <div class="card">
+      <span class="card-number">02</span>
+      <span class="card-icon">🥂</span>
+      <div class="card-title">Joy Beyond Measure</div>
+      <div class="card-body">May laughter find you every single morning, and happiness follow you like a faithful shadow — in every room, every road, every chapter ahead.</div>
+    </div>
+
+    <div class="card">
+      <span class="card-number">03</span>
+      <span class="card-icon">💎</span>
+      <div class="card-title">Strength & Success</div>
+      <div class="card-body">You carry a rare kind of resilience. May this year reward that strength with success that looks exactly the way you dreamed it.</div>
+    </div>
+
+    <div class="card">
+      <span class="card-number">04</span>
+      <span class="card-icon">🌙</span>
+      <div class="card-title">Peaceful Nights, Bold Days</div>
+      <div class="card-body">Rest when you need, rise when you're ready. May every sunrise feel like a gift and every sunset feel like a reward well earned.</div>
+    </div>
+
+    <div class="card">
+      <span class="card-number">05</span>
+      <span class="card-icon">🎯</span>
+      <div class="card-title">Your Best Year Yet</div>
+      <div class="card-body">Something tells me this is the year everything clicks. The year you look back on and say — this is when it all began. Own it, Nazish Iqbal.</div>
+    </div>
+
+    <div class="card">
+      <span class="card-number">06</span>
+      <span class="card-icon">🤝</span>
+      <div class="card-title">Always In Your Corner</div>
+      <div class="card-body">No matter where life takes you, know there is someone who genuinely roots for you — in every game, every plan, every wild ambition you dare to chase.</div>
+    </div>
+
+  </div>
+
+  <!-- Personal Message -->
+  <section class="msg-section">
+    <div class="msg-from">A message from <span style="color: green;">Saqlain</span></div>
+    <p class="msg-text">
+      Nazish Iqbal, <span class="highlight">Happy Birthday, Friend.</span><br><br>
+      There are people who pass through life quietly, and then there are people like you — the kind who actually <span class="highlight">make the room feel different</span> when they walk in. You're that person.<br><br>
+      I've seen you handle things that would break most people, and you do it with a calm that I genuinely admire. You don't look for applause, you just <span class="highlight">keep going</span> — and that says everything about who you are.<br><br>
+      On this birthday, I want you to celebrate yourself the way the people around you celebrate you. You deserve every good thing coming your way. <span class="highlight">Take up space. Chase that dream. Be loud about your joy</span> — you've earned it.<br><br>
+      Here's to you, Nazish Iqbal. To another year of being exactly who you are — which is already more than enough. 🥂
+    </p>
+    <div class="msg-sign">
+      <div class="msg-sign-line"></div>
+      <span class="msg-sign-name">Saqlain Abbas</span>
+    </div>
+  </section>
+
+  <div class="footer"><span style="color: white;">Made with love</span> <span style="color: wheat;">· 21 June</span>  <span style="color: white;">· Best Day</span></div>
+</div>
+
+<script>
+  // ── Particles ──
+  const particleContainer = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*8+6}s;
+      animation-delay:${Math.random()*8}s;
+      opacity:${Math.random()*0.4+0.1};
+    `;
+    particleContainer.appendChild(p);
+  }
+
+  // ── Sparkles around cake ──
+  const sparklePositions = [
+    {top:'10%',left:'5%'},{top:'20%',right:'5%'},{top:'50%',left:'0%'},
+    {top:'60%',right:'3%'},{top:'30%',left:'2%'},{top:'40%',right:'0%'},
+    {top:'5%',left:'40%'},{top:'8%',right:'20%'},
+  ];
+  const sc = document.getElementById('sparkleContainer');
+  sparklePositions.forEach((pos, i) => {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    Object.assign(s.style, pos, {
+      animationDelay: `${i*0.3}s`,
+      animationDuration: `${1.5+Math.random()}s`,
+    });
+    sc.appendChild(s);
+  });
+
+  // ── Gate Logic ──
+  const input = document.getElementById('nameInput');
+  const errMsg = document.getElementById('errMsg');
+
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') checkName(); });
+
+  function checkName() {
+    const val = input.value.trim().toLowerCase();
+    if (val === 'nazish iqbal') {
+      document.getElementById('gate').classList.add('hide');
+      setTimeout(() => {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('main').classList.add('show');
+        launchConfetti();
+      }, 850);
+    } else {
+      errMsg.textContent = val === '' ? 'Please enter a name.' : 'Hmm... this surprise is not for you 😉';
+      input.classList.add('shake');
+      input.addEventListener('animationend', () => input.classList.remove('shake'), { once: true });
+    }
+  }
+
+  // ── Confetti ──
+  function launchConfetti() {
+    const colors = ['#c9a84c','#f0d080','#fff8e7','#7a6030','#ffe066','#fff'];
+    const shapes = ['#', '★', '✦', '●', '▲'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.cssText = `
+          left:${Math.random()*100}vw;
+          top: -10px;
+          background: ${colors[Math.floor(Math.random()*colors.length)]};
+          border-radius: ${Math.random()>0.5?'50%':'3px'};
+          width: ${Math.random()*8+5}px;
+          height: ${Math.random()*8+5}px;
+          animation-duration: ${Math.random()*2+2}s;
+          animation-delay: ${Math.random()*0.5}s;
+        `;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }, i * 40);
+    }
+  }
+</script>
+</body>
+</html>
